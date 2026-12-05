@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>one month of us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- the rose (3D, drawn in ASCII on a canvas) -->
+  <canvas id="field" aria-label="an ASCII rose you can turn, light and touch, in front of a castle under the moon"></canvas>
+
+  <!-- first screen: one click starts the music and the growing -->
+  <div id="intro" class="intro">
+    <button id="begin" class="begin">
+      <span class="seed">.</span>
+      <span class="begin-text">click to begin</span>
+      <small>turn your sound on</small>
+    </button>
+  </div>
+
+  <!-- the site is one page, so the music keeps playing when we add the letter and photo album -->
+  <main>
+    <section id="view-home" class="view" data-view="home">
+      <h1 class="title">one month of us</h1>
+      <p class="sub">
+        <span class="mood-red">a red rose means <em>“I love you”</em></span>
+        <span class="mood-white">a white rose means <em>“eternal love”</em></span>
+      </p>
+      <p id="hint" class="hint">drag to turn it &nbsp;·&nbsp; move to light it &nbsp;·&nbsp; scroll to lean in &nbsp;·&nbsp;tap it gently</p>
+      <!-- appears once the lily has bloomed, and stays -->
+      <a id="to-letter" class="btn btn-letter" href="#letter" tabindex="-1">a letter for you <span aria-hidden="true">→</span></a>
+    </section>
+
+    <!-- the letter: its words live in js/letter.js -->
+    <section id="view-letter" class="view view-letter" data-view="letter" aria-label="a letter for you" tabindex="-1">
+      <article class="letter">
+        <pre class="ornament" aria-hidden="true">@}-,-'-----</pre>
+        <div id="letter-body" class="letter-body"></div>
+        <nav class="letter-nav">
+          <a class="btn btn-quiet" href="#home"><span aria-hidden="true">←</span> back to the rose</a>
+          <a class="btn" href="#album">our photos <span aria-hidden="true">→</span></a>
+        </nav>
+      </article>
+    </section>
+
+    <!-- the photo album: the photos and their order live in js/photos.js -->
+    <section id="view-album" class="view view-album" data-view="album" aria-label="our photos" tabindex="-1">
+      <h2 class="album-title">our photos</h2>
+      <div id="album-stage" class="album-stage" aria-label="hold to see the photo clearly">
+        <canvas id="album-ascii" class="album-ascii" aria-hidden="true"></canvas>
+        <img id="album-photo" class="album-photo" alt="a photo of us" draggable="false">
+      </div>
+      <p id="album-caption" class="album-caption"></p>
+      <div class="album-controls">
+        <button id="album-prev" class="btn btn-quiet" type="button" aria-label="previous photo">&lt;</button>
+        <span id="album-count" class="album-count">01 / 08</span>
+        <button id="album-next" class="btn btn-quiet" type="button" aria-label="next photo">&gt;</button>
+      </div>
+      <div id="album-dots" class="album-dots"></div>
+      <p class="album-hint">hold the photo to see it clearly &nbsp;·&nbsp; swipe or use ← → to turn the page</p>
+      <nav class="album-nav">
+        <a class="btn btn-quiet" href="#letter"><span aria-hidden="true">←</span> back to the letter</a>
+        <a class="btn btn-quiet" href="#home">the rose <span aria-hidden="true">↺</span></a>
+      </nav>
+    </section>
+  </main>
+
+  <aside id="player" class="player" aria-label="music player" hidden>
+    <div class="now">
+      <span class="note" aria-hidden="true">♪</span>
+      <span id="np-title" class="np-title">no songs yet</span>
+    </div>
+    <button id="np-bar" class="np-bar" aria-label="seek"></button>
+    <div class="controls">
+      <button id="prev" aria-label="previous song">|&lt;</button>
+      <button id="play" aria-label="play">&gt;</button>
+      <button id="next" aria-label="next song">&gt;|</button>
+      <button id="repeat" aria-label="repeat mode">repeat: all</button>
+      <button id="list-toggle" aria-expanded="false" aria-controls="playlist">songs</button>
+    </div>
+    <ol id="playlist" class="playlist" hidden></ol>
+  </aside>
+
+  <script src="js/songs.js"></script>
+  <script src="js/letter.js"></script>
+  <!-- the flower: an ASCII rose. (js/lily.js is the ASCII spider lily, if you ever want it back) -->
+  <script src="js/rose.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/vines.js"></script>
+  <script src="js/photos.js"></script>
+  <script src="js/album.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
